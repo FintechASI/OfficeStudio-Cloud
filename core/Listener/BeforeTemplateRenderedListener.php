@@ -30,12 +30,6 @@ class BeforeTemplateRenderedListener implements IEventListener {
 			return;
 		}
 
-		if ($event->getResponse()->getRenderAs() === TemplateResponse::RENDER_AS_USER) {
-			// Making sure to inject just after core
-			Util::addScript('core', 'unsupported-browser-redirect');
-			Util::addStyle('core', 'officestudio-theme');
-		}
-
 		if ($event->getResponse()->getRenderAs() === TemplateResponse::RENDER_AS_PUBLIC) {
 			Util::addScript('core', 'public');
 		}
@@ -62,6 +56,12 @@ class BeforeTemplateRenderedListener implements IEventListener {
 					Util::addScript('core', 'ajax-cron');
 				}
 			}
+		}
+
+		if ($event->getResponse()->getRenderAs() === TemplateResponse::RENDER_AS_USER) {
+			Util::addScript('core', 'unsupported-browser-redirect');
+			Util::addStyle('core', 'officestudio-theme');
+			Util::addScript('core', 'officestudio-shell');
 		}
 	}
 }

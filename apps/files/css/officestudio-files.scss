@@ -20,46 +20,54 @@
 	border-inline-start: 1px solid #D9E6F3;
 }
 
-/* Left Navigation Sidebar */
+/* Left Navigation Sidebar (Google Drive-style Pill Navigation matching Column 2) */
 #content.app-files .app-navigation,
 #content.app-files .files-navigation {
-	background-color: #F4F8FC;
-	border-inline-end: 1px solid #D9E6F3;
+	background-color: #F8FAFD;
+	border-inline-end: 1px solid #E5ECF4;
 }
 
 #content.app-files .files-navigation .input-field__input {
 	background-color: #FFFFFF;
-	border-radius: 10px;
-	box-shadow: inset 0 0 0 1px #C5D8EC;
+	border-radius: 999px;
+	box-shadow: inset 0 0 0 1px #CBD5E1;
 }
 
 #content.app-files .files-navigation .input-field__input:focus {
-	box-shadow: inset 0 0 0 2px #28A0E8;
+	box-shadow: inset 0 0 0 2px #0B57D0;
 }
 
 #content.app-files .app-navigation-entry {
-	border-radius: 10px;
-	margin-inline: 6px;
-	width: calc(100% - 12px);
+	border-radius: 999px;
+	margin-inline: 8px;
+	width: calc(100% - 16px);
 	transition: background-color 120ms ease, color 120ms ease;
 }
 
 #content.app-files .app-navigation-entry:hover:not(.active),
 #content.app-files .app-navigation-entry > a:hover:not(.active) {
-	background-color: #E6F2FC;
-	color: #001B3A;
+	background-color: #EAEFF6;
+	color: #0F172A;
+	border-radius: 999px;
+}
+
+#content.app-files .app-navigation-entry::before,
+#content.app-files .app-navigation-entry.active::before {
+	display: none !important;
 }
 
 #content.app-files .app-navigation-entry.active,
 #content.app-files .app-navigation-entry-link.active {
-	background: linear-gradient(90deg, #0B3D6B 0%, #1567B6 100%) !important;
-	color: #FFFFFF !important;
-	box-shadow: 0 3px 10px rgba(11, 61, 107, 0.22);
+	background: #C2E7FF !important;
+	color: #001D35 !important;
+	font-weight: 600;
+	border-radius: 999px;
+	box-shadow: none;
 }
 
 #content.app-files .app-navigation-entry.active .app-navigation-entry-icon,
 #content.app-files .app-navigation-entry.active svg {
-	color: #FFFFFF;
+	color: #0B57D0;
 }
 
 #content.app-files .app-navigation-entry__settings {
@@ -333,5 +341,41 @@
 #body-user[data-theme-dark] #content.app-files .sharingTab .unified-share-entry {
 	background-color: #0C2542;
 	border-color: #1B3E66;
+}
+
+/* OfficeStudio Cloud Home Link inside Files Navigation */
+#content.app-files .files-navigation .app-navigation__list {
+	height: auto !important;
+}
+
+.osc-files-home-wrap {
+	padding: 6px 8px 2px;
+}
+
+.osc-files-home-link {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	height: 36px;
+	padding: 0 14px;
+	border-radius: 999px;
+	color: #1F2937;
+	font-size: 13.5px;
+	font-weight: 500;
+	text-decoration: none;
+	transition: background-color 120ms ease;
+}
+
+.osc-files-home-link:hover {
+	background-color: #EAEFF6;
+	color: #0F172A;
+}
+
+#body-user[data-theme-dark] .osc-files-home-link {
+	color: #EBF4FF;
+}
+
+#body-user[data-theme-dark] .osc-files-home-link:hover {
+	background-color: #0F2C4E;
 }
 

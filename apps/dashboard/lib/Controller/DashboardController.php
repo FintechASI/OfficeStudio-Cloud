@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace OCA\Dashboard\Controller;
 
 use OCA\Dashboard\Service\DashboardService;
+use OCA\Dashboard\Service\WorkspaceOverviewService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\FrontpageRoute;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
@@ -40,6 +41,7 @@ class DashboardController extends Controller {
 		private IL10N $l10n,
 		private ?string $userId,
 		private DashboardService $service,
+		private WorkspaceOverviewService $workspaceOverviewService,
 	) {
 		parent::__construct($appName, $request);
 	}
@@ -54,6 +56,7 @@ class DashboardController extends Controller {
 		Util::addStyle('dashboard', 'main');
 		Util::addStyle('dashboard', 'dashboard');
 		Util::addScript('dashboard', 'main', 'theming');
+		Util::addScript('dashboard', 'officestudio-dashboard', 'dashboard');
 
 		$widgets = array_map(function (IWidget $widget) {
 			return [
@@ -71,6 +74,9 @@ class DashboardController extends Controller {
 		$this->initialState->provideInitialState('appStoreEnabled', $this->config->getSystemValueBool('appstoreenabled', true));
 		$this->initialState->provideInitialState('firstRun', $this->userConfig->getValueBool($this->userId, 'dashboard', 'firstRun', true));
 		$this->initialState->provideInitialState('birthdate', $this->service->getBirthdate());
+		if ($this->userId !== null && $this->userId !== '') {
+			$this->initialState->provideInitialState('workspaceOverview', $this->workspaceOverviewService->getOverview($this->userId));
+		}
 		$this->userConfig->setValueBool($this->userId, 'dashboard', 'firstRun', false);
 
 		$response = new TemplateResponse('dashboard', 'index', [
