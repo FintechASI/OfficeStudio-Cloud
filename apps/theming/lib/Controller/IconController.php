@@ -106,24 +106,15 @@ class IconController extends Controller {
 			$response = new FileDisplayResponse($iconFile, Http::STATUS_OK, ['Content-Type' => 'image/x-icon']);
 		} catch (NotFoundException $e) {
 		}
-		// retrieve or generate app specific favicon, but only if no custom favicon was uploaded
-		if ($iconFile === null && ($this->imageManager->canConvert('PNG') || $this->imageManager->canConvert('SVG')) && $this->imageManager->canConvert('ICO')) {
-			$color = $this->themingDefaults->getColorPrimary();
-			try {
-				$iconFile = $this->imageManager->getCachedImage('favIcon-' . $app . $color);
-			} catch (NotFoundException $exception) {
-				$icon = $this->iconBuilder->getFavicon($app);
-				if ($icon === false || $icon === '') {
-					return new NotFoundResponse();
-				}
-				$iconFile = $this->imageManager->setCachedImage('favIcon-' . $app . $color, $icon);
-			}
-			$response = new FileDisplayResponse($iconFile, Http::STATUS_OK, ['Content-Type' => 'image/x-icon']);
-		}
-		// fallback to core favicon
+		// fallback to approved core OfficeStudio Cloud favicon when no custom favicon was uploaded
 		if ($response === null) {
-			$fallbackLogo = \OC::$SERVERROOT . '/core/img/favicon.png';
-			$response = new DataDisplayResponse($this->fileAccessHelper->file_get_contents($fallbackLogo), Http::STATUS_OK, ['Content-Type' => 'image/png']);
+			$fallbackIco = \OC::$SERVERROOT . '/core/img/favicon.ico';
+			if (file_exists($fallbackIco)) {
+				$response = new DataDisplayResponse($this->fileAccessHelper->file_get_contents($fallbackIco), Http::STATUS_OK, ['Content-Type' => 'image/x-icon']);
+			} else {
+				$fallbackLogo = \OC::$SERVERROOT . '/core/img/favicon.png';
+				$response = new DataDisplayResponse($this->fileAccessHelper->file_get_contents($fallbackLogo), Http::STATUS_OK, ['Content-Type' => 'image/png']);
+			}
 		}
 		$response->cacheFor(86400);
 		return $response;
@@ -155,21 +146,7 @@ class IconController extends Controller {
 			$response = new FileDisplayResponse($iconFile, Http::STATUS_OK, ['Content-Type' => $iconFile->getMimeType()]);
 		} catch (NotFoundException $e) {
 		}
-		// retrieve or generate app specific touch icon, but only if no custom favicon was uploaded
-		if ($iconFile === null && $this->imageManager->canConvert('PNG')) {
-			$color = $this->themingDefaults->getColorPrimary();
-			try {
-				$iconFile = $this->imageManager->getCachedImage('touchIcon-' . $app . $color);
-			} catch (NotFoundException $exception) {
-				$icon = $this->iconBuilder->getTouchIcon($app);
-				if ($icon === false || $icon === '') {
-					return new NotFoundResponse();
-				}
-				$iconFile = $this->imageManager->setCachedImage('touchIcon-' . $app . $color, $icon);
-			}
-			$response = new FileDisplayResponse($iconFile, Http::STATUS_OK, ['Content-Type' => 'image/png']);
-		}
-		// fallback to core touch icon
+		// fallback to approved core OfficeStudio Cloud app icon when no custom favicon was uploaded
 		if ($response === null) {
 			$fallbackLogo = \OC::$SERVERROOT . '/core/img/favicon-touch.png';
 			$response = new DataDisplayResponse($this->fileAccessHelper->file_get_contents($fallbackLogo), Http::STATUS_OK, ['Content-Type' => 'image/png']);

@@ -51,9 +51,9 @@ body#body-login {
 	background-repeat: no-repeat;
 	background-size: contain;
 	background-position: center;
-	width: clamp(230px, 31vw, 440px);
-	max-width: 90vw;
-	height: clamp(60px, 8vw, 112px);
+	width: clamp(250px, 35vw, 488px);
+	max-width: 92vw;
+	height: clamp(56px, 7.6vw, 102px);
 	margin: 0 auto clamp(18px, 3vh, 34px);
 	filter: none !important;
 }

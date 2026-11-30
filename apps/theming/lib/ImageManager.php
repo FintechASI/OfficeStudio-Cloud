@@ -53,9 +53,11 @@ class ImageManager {
 
 		switch ($key) {
 			case 'logo':
-			case 'logoheader':
-			case 'favicon':
 				return $this->urlGenerator->imagePath('core', 'logo/logo.png') . '?v=' . $cacheBusterCounter;
+			case 'logoheader':
+				return $this->urlGenerator->imagePath('core', 'logo/logo-header.png') . '?v=' . $cacheBusterCounter;
+			case 'favicon':
+				return $this->urlGenerator->imagePath('core', 'favicon.png') . '?v=' . $cacheBusterCounter;
 			case 'backgroundDark':
 			case 'background':
 				// Removing the background defines its mime as 'backgroundColor'
